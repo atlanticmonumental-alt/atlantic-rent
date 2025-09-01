@@ -1,0 +1,2 @@
+import { NextResponse } from 'next/server';
+export function middleware(req){ const url=req.nextUrl.clone(); const {pathname}=url; const has=pathname.startsWith('/pt')||pathname.startsWith('/en')||pathname.startsWith('/_next')||pathname.startsWith('/api'); if(!has){ let lang=req.headers.get('accept-language')?.split(',')[0]||'pt'; lang=lang.toLowerCase().startsWith('en')?'en':'pt'; url.pathname=`/${lang}${pathname==='/'?'':pathname}`; return NextResponse.redirect(url);} return NextResponse.next(); }

@@ -1,0 +1,1 @@
+export default function Footer(){ return (<footer className='footer'>© {new Date().getFullYear()} ATLANTIC RENT-A-CAR — Funchal</footer>) }
